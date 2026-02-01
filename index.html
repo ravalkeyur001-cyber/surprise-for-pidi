@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --dark-pink: #d81b60;
+            --bg-color: #fff0f5;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Page 1: The Envelope/Intro */
+        #page1 {
+            background: radial-gradient(circle, #ffffff 0%, #ffd1dc 100%);
+            z-index: 2;
+        }
+
+        /* Page 2: The Celebration */
+        #page2 {
+            background: radial-gradient(circle, #fff0f5 0%, #ffb6c1 100%);
+            transform: translateY(100%);
+            z-index: 1;
+        }
+
+        .envelope-icon {
+            font-size: 80px;
+            cursor: pointer;
+            animation: float 2s infinite ease-in-out;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            font-size: 3rem;
+            margin: 10px 0;
+        }
+
+        .btn {
+            background-color: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hidden {
+            transform: translateY(-100%) !important;
+        }
+
+        .show-page2 {
+            transform: translateY(0) !important;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page">
+        <div class="envelope-icon">✉️</div>
+        <h1>You have a message!</h1>
+        <p>A little something for someone special...</p>
+        <button class="btn" onclick="goToPage2()">Open Message</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h1>Happie Birthdayy Prachiii 🎂✨</h1>
+        <p>Happy Birthday to the most amazing, beautiful, and incredible friend in the world 🤭😘
+Wishing you a day filled with love, laughter, & everything that makes u smile😁 Ham sirf ek hi baar mile hai 
+but the connection between us is very strong😌 Aa bas chhutku msg che hope u like this🤭
+God bless you always, Enjoy your special day, And once again Haapppiiee Biirrtthhddaayyy 🤗💕 </p>
+        <p> KEYUR </p><p> TUMHARA DUUUUUUUUR KA DOST🫂</p>
+        <button class="btn" onclick="fireMore()">More Magic! ✨</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function goToPage2() {
+            // Slide Page 1 up and Page 2 up
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.add('show-page2');
+            
+            // Fire confetti after a short delay
+            setTimeout(fireConfetti, 500);
+        }
+
+        function fireConfetti() {
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff69b4', '#ffd700']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff69b4', '#ffd700']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        function fireMore() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff69b4', '#ff1493', '#ffffff', '#ffd700']
+            });
+        }
+    </script>
+</body>
+</html>
